@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × HFW | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> HFW Marketing & Business Development · Research Preview</div>
+    <h1>What <em>real client insight</em> looks like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for global law firms — understanding client decision-making, brand perception, and competitive positioning across HFW's core sectors.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for HFW</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING — THOUGHT LEADERSHIP & CLIENT TOOLS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Thought Leadership & Content Concept Testing</h2>
+        <div class="study-tag">New Publication & Digital Tool Validation · n=347 · 4 Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four new client-facing content concepts — spanning HFW's briefings, events formats, interactive guides, and a proposed digital sanctions compliance tool — were evaluated via conversational concept test with in-house counsel and procurement decision-makers across shipping, energy, and insurance. Respondents engaged in adaptive dialogue probing initial reactions, perceived value, competitive alternatives, and willingness to engage.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Perceived Value</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Would Share Internally</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2,614</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Concept Scorecard Chart -->
+      <div class="card">
+        <div class="card-label">Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <!-- Engagement Intent by Concept -->
+      <div class="card">
+        <div class="card-label">Engagement Intent Distribution</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Engagement Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Content overload</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--mars-red);">52%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Too generic / not sector-specific</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">No clear ROI signal</span><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--gold);">33%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Prefer competitor events</span><div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--teal);">24%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Gated access / registration friction</span><div class="bar-track"><div class="bar-fill" style="width:17%;background:var(--violet);">17%</div></div></div>
+      </div>
+    </div>
+
+    <!-- Verbatims -->
+    <div class="verbatim-grid">
+      <div class="verbatim">"The sanctions compliance tracker is exactly what I need. Right now I'm cobbling together OFAC updates from three different firms' newsletters — if HFW consolidated that into one live tool, I'd use it weekly."<div class="v-meta">— GC, Mid-size Shipping Company, Concept A</div></div>
+      <div class="verbatim">"I already get 40 law firm briefings a month. Unless it tells me something I can't get from Ince or Watson Farley, it's just noise in my inbox."<div class="v-meta">— Head of Legal, Energy Trader, Concept B</div></div>
+      <div class="verbatim">"The interactive guide format is brilliant — being able to filter by jurisdiction and cargo type makes it actually useful instead of a 30-page PDF I'll never read."<div class="v-meta">— Claims Director, P&I Club, Concept C</div></div>
+      <div class="verbatim">"I'd attend a 45-minute virtual roundtable with actual HFW partners. I would not attend a two-hour webinar with junior associates reading slides."<div class="v-meta">— VP Legal Affairs, Commodities House, Concept D</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Perception & Competitive Positioning</h2>
+        <div class="study-tag">Cross-Sector Law Firm Perception & Equity · n=502 · 8 Firms Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">In-house counsel and corporate legal decision-makers described their relationships with HFW and key competitors — including Ince, Watson Farley & Williams, Reed Smith, Clyde & Co, Norton Rose Fulbright, Stephenson Harwood, and Herbert Smith Freehills — through projective exercises, spontaneous word association, and competitive trade-off scenarios.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+37</div><div class="lbl">HFW Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+44</div><div class="lbl">Clyde & Co Net Sent.</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">#3</div><div class="lbl">HFW Sector Expertise Rank</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3.2×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <!-- Perceptual Map -->
+      <div class="card">
+        <div class="card-label">Perceptual Map — Sector-Focused Firms</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Premium / High-Value</div>
+          <div class="pm-label bottom">Value / Accessible</div>
+          <div class="pm-label left">Generalist</div>
+          <div class="pm-label right">Sector Specialist</div>
+        </div>
+      </div>
+      <!-- Emotional Territory -->
+      <div class="card">
+        <div class="card-label">Brand Attribute Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Sentiment Over Time -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Sentiment Trend — Quarterly Perception Shift (Indexed)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"HFW is the firm I call when I have a shipping dispute that actually matters. They know the commercial reality of our industry, not just the law."<div class="v-meta">— Head of Legal, Container Line, Spontaneous Association</div></div>
+      <div class="verbatim">"If Clyde & Co is the firm that's everywhere, HFW is the firm that's deeper. But sometimes I need everywhere more than I need deeper."<div class="v-meta">— GC, Global Reinsurer, Competitive Trade-off</div></div>
+      <div class="verbatim">"I think of Norton Rose as the safe corporate pick. HFW feels more entrepreneurial — like they'll actually fight for the outcome, not just bill the hours."<div class="v-meta">— VP Legal, Offshore Energy Company, Projective Exercise</div></div>
+      <div class="verbatim">"Watson Farley is gaining ground in shipping because they're hungrier on fees. HFW still wins on expertise but the gap on value perception is narrowing."<div class="v-meta">— Director of Claims, P&I Club, Brand Personification</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: OCCASION & ENGAGEMENT MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Client Engagement Occasion Mapping</h2>
+        <div class="study-tag">Legal Services Demand Space Discovery · n=418 · 1,183 Engagement Moments Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through recent moments when they sought external legal counsel — from dispute triggers to regulatory changes to proactive advisory needs. Our AI moderator probed on context, urgency, alternatives considered, and panel decision factors — surfacing 12 distinct engagement occasions, including 3 emergent triggers not present in existing BD frameworks.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">12</div><div class="lbl">Engagement Occasions Found</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Triggers</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">68%</div><div class="lbl">Panel Review Within 18 mo</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,183</div><div class="lbl">Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Engagement Trigger Heatmap — Frequency × HFW Core Sector</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <!-- Demand Space Chart -->
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Engagement Occasions by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_demand"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Pre-Crisis Regulatory Navigation"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Clients in energy and commodities want proactive regulatory scenario planning — not just reactive advice after sanctions hit. 74% say they'd pay a retainer for quarterly regulatory horizon scanning. Currently no firm owns this space in a structured, productised way. <strong>High-value BD opportunity.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "ESG Transition Advisory"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Construction and energy clients are navigating green transition compliance but view it as a legal-commercial hybrid need. 61% say their current firm handles the legal but not the strategic framing. HFW's sector depth gives it permission to play here. <strong>Emerging cross-sector mandate.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🌐 "Cross-Border Dispute Triage"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Shipping and insurance clients managing multi-jurisdictional disputes want a single-firm coordination model. Currently using 2–3 firms across London, Singapore, and Dubai. 53% would consolidate if one firm proved it could coordinate seamlessly. <strong>Panel consolidation play.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"When the latest Russia sanctions dropped, I needed counsel within 48 hours who understood both the legal framework and what it meant for our freight contracts. That's a very short list of firms."<div class="v-meta">— Head of Legal, Commodities Trader, Regulatory Trigger</div></div>
+      <div class="verbatim">"We don't go to market for external counsel when things are calm. The trigger is always a crisis or a deal. But honestly, the firms that stay in front of us between crises are the ones who get the call."<div class="v-meta">— GC, Energy Company, Proactive Engagement</div></div>
+      <div class="verbatim">"I'm managing an arbitration in London, a related claim in Singapore, and a regulatory issue in Dubai. I'm using three different firms. If one firm could run that whole thing, I'd consolidate tomorrow."<div class="v-meta">— VP Claims, Marine Insurer, Cross-Border Trigger</div></div>
+      <div class="verbatim">"The construction disputes we're seeing now are all about green building spec failures. My law firm knows construction law but they don't understand the ESG compliance layer at all."<div class="v-meta">— Legal Director, Infrastructure Developer, ESG Trigger</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: NEXT-GEN IN-HOUSE COUNSEL (GEN Z & MILLENNIAL)
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Next-Gen In-House Counsel Preferences</h2>
+        <div class="study-tag">Millennial & Gen Z Legal Decision-Makers · n=336 · Ages 26–40</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews with rising in-house counsel and junior GCs across HFW's core sectors. This demographic — now making or heavily influencing panel decisions — was 2.8× more likely to complete Gather's format than a traditional survey. Respondents engaged with firm selection simulations, digital experience evaluations, and values-based trade-off exercises.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">72%</div><div class="lbl">Research Firm Online First</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">47%</div><div class="lbl">Values-Driven Panel Decisions</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Firm Discovery Channels — Next-Gen Counsel</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Selection Criteria Importance vs. HFW Delivery</div>
+        <div class="chart-wrap"><canvas id="c4_criteria"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Firm Consideration Index — HFW Sector Rivals</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">HFW</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--teal);">74</div></div></div>
+          <div class="bar-item"><span class="bar-label">Clyde & Co</span><div class="bar-track"><div class="bar-fill" style="width:81%;background:var(--mars-blue);">81</div></div></div>
+          <div class="bar-item"><span class="bar-label">Watson Farley</span><div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--mars-blue);">69</div></div></div>
+          <div class="bar-item"><span class="bar-label">Norton Rose</span><div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--mars-blue);">77</div></div></div>
+          <div class="bar-item"><span class="bar-label">Stephenson Harwood</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--text2);">62</div></div></div>
+          <div class="bar-item"><span class="bar-label">Reed Smith</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--text2);">58</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Next-Gen Counsel Says About HFW</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Sector Experts</span>
+          <span class="seg-tag">Entrepreneurial</span>
+          <span class="seg-tag">Partner Access</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Dated Digital Presence</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Lower Brand Awareness</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"HFW punches above its weight on shipping and energy work. But if I'm honest, I didn't even know they existed until a partner at my previous firm mentioned them."<div class="v-meta">— Associate GC, 33, Energy</div></div>
+        <div class="verbatim">"Their website feels like it was designed for partners, not for me. I want case studies, sector data, clear pricing signals — not a list of office locations."<div class="v-meta">— Senior Legal Counsel, 29, Insurance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: SECTOR-SPECIFIC — PANEL REVIEW & FIRM SWITCHING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">⚖️</div>
+      <div>
+        <h2>Panel Review Decision Architecture</h2>
+        <div class="study-tag">Law Firm Selection & Switching Behaviour · n=412 · 4 Decision Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">GCs and legal procurement leads engaged in 20+ minute conversations about how they build, review, and restructure their external counsel panels. Response lengths were 2.3× longer than our professional services benchmark — panel decisions are high-stakes, emotional, and deeply contextual. Four distinct decision-maker archetypes emerged across HFW's core sectors.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Decision Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">43%</div><div class="lbl">Open to Adding Firms</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">2.1 yrs</div><div class="lbl">Avg. Panel Review Cycle</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Firm Selection Factor Hierarchy</div>
+        <div class="chart-wrap"><canvas id="c5_factors"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Decision-Maker Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🎯 Sector Loyalists (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Deep sector expertise is non-negotiable. Will pay premium for lawyers who understand their commercial context. HFW's core audience — highest conversion potential.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">📊 Procurement-Led (26%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Rate-card driven. Run formal RFPs. Value alternative fee arrangements and reporting dashboards. Growing in larger corporates. Require structured pitch responses.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">🤝 Relationship Holders (27%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Loyalty is to individual partners, not firms. Will follow a trusted partner who moves. Panel changes often triggered by partner departures. High retention risk.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🔄 Innovation Seekers (16%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Want firms that bring tech, data, and proactive ideas. Frustrated by traditional billing models. Over-index on smaller, younger GCs. Growing fast in energy transition space.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Switching Triggers -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Panel Switching Trigger Analysis — Importance × Current Dissatisfaction</div>
+      <div class="chart-wrap"><canvas id="c5_scatter"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"We review our panel every two years but honestly, inertia wins. The only thing that actually triggers a change is a blown deadline or a partner who stops returning calls."<div class="v-meta">— GC, Shipping Conglomerate, Relationship Holder</div></div>
+      <div class="verbatim">"I ran an RFP last year and HFW came in strong on expertise but weak on technology and reporting. Clyde & Co offered a client portal with live matter tracking. That mattered to my CFO."<div class="v-meta">— Head of Legal Ops, Global Insurer, Procurement-Led</div></div>
+      <div class="verbatim">"I don't care about the firm name on the door. I care about the specific partner handling my arbitration. When James moved from Ince to HFW, our work followed within a month."<div class="v-meta">— Legal Director, Commodities Trader, Relationship Holder</div></div>
+      <div class="verbatim">"The firms that will win the next decade are the ones treating legal advice like a product, not a mystery. Give me fixed fees, scope certainty, and a dashboard. I'll give you every construction dispute we have."<div class="v-meta">— Deputy GC, Infrastructure Developer, Innovation Seeker</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for HFW</div>
+    <p class="s-desc">We recommend starting with a brand perception study across your core sectors — then expanding into client engagement mapping and panel decision research.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Sanctions Tracker"', 'Concept B\n"Sector Briefing+"', 'Concept C\n"Interactive Guide"', 'Concept D\n"Partner Roundtable"'],
+    datasets: [
+      {label:'Appeal', data:[81,53,72,68], backgroundColor:COLORS.blue},
+      {label:'Uniqueness', data:[76,38,69,57], backgroundColor:COLORS.teal},
+      {label:'Relevance', data:[79,61,74,65], backgroundColor:COLORS.gold},
+      {label:'Engagement Intent', data:[74,44,67,62], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely engage','Probably engage','Might engage','Probably not','Definitely not'],
+    datasets: [
+      {label:'Sanctions Tracker', data:[31,43,16,7,3], backgroundColor:COLORS.blue},
+      {label:'Interactive Guide', data:[22,45,21,9,3], backgroundColor:COLORS.teal},
+      {label:'Partner Roundtable', data:[19,38,27,12,4], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const firms = [
+  {name:"HFW", x:66, y:38, size:42, color:COLORS.blue},
+  {name:"Clyde & Co", x:58, y:30, size:44, color:COLORS.coral},
+  {name:"Watson Farley", x:68, y:52, size:34, color:COLORS.gold},
+  {name:"Norton Rose", x:38, y:28, size:40, color:COLORS.text2},
+  {name:"Ince", x:72, y:58, size:28, color:COLORS.teal},
+  {name:"Reed Smith", x:42, y:42, size:32, color:COLORS.violet},
+  {name:"Stephenson Harwood", x:60, y:48, size:30, color:COLORS.text2},
+  {name:"Herbert Smith", x:30, y:22, size:38, color:COLORS.deep},
+];
+const map = document.getElementById('percMap');
+firms.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Sector Expertise', 'Responsiveness', 'Commercial Acumen', 'Innovation', 'Global Reach', 'Value for Money'],
+    datasets: [
+      {label:"HFW", data:[86,74,82,58,71,68], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Clyde & Co", data:[78,81,72,66,88,62], borderColor:COLORS.coral, backgroundColor:'rgba(255,107,107,0.08)', pointBackgroundColor:COLORS.coral},
+      {label:"Watson Farley", data:[81,69,74,52,62,73], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+    datasets: [
+      {label:"HFW", data:[100,102,104,107,109], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Clyde & Co", data:[100,103,106,108,112], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+      {label:"Watson Farley", data:[100,101,105,108,110], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Norton Rose", data:[100,99,98,96,95], borderColor:COLORS.text2, backgroundColor:COLORS.text2, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:90,max:118,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: ENGAGEMENT OCCASION HEATMAP ═══
+const heatData = {
+  rows: ['Dispute/arbitration trigger','Regulatory change response','Transaction advisory','Panel review/RFP','Proactive risk planning','Training & secondments','Thought leadership','Emergency/crisis response'],
+  cols: ['Shipping','Energy','Insurance','Commodities','Construction','Aerospace'],
+  vals: [
+    [88,72,81,76,83,58],
+    [62,85,74,82,48,65],
+    [55,78,52,71,68,42],
+    [48,55,62,44,51,38],
+    [32,68,45,58,35,52],
+    [38,42,55,28,45,35],
+    [52,61,58,48,42,55],
+    [82,74,78,68,62,71],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_demand'), {
+  type: 'bar',
+  data: {
+    labels: ['Dispute/\nArbitration','Emergency\nResponse','Regulatory\nChange','Transaction\nAdvisory','Thought\nLeadership','Panel\nReview','Risk\nPlanning','Training &\nSecondments'],
+    datasets: [{
+      data: [84,78,74,68,55,51,48,38],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: NEXT-GEN COUNSEL ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Google / Web Search','Peer Recommendation','LinkedIn','Legal Directories','Events / Conferences','Firm Website Direct','Trade Press'],
+    datasets: [{
+      data: [29,24,18,12,8,6,3],
+      backgroundColor: [COLORS.deep, COLORS.teal, COLORS.coral, COLORS.gold, COLORS.violet, COLORS.blue, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_criteria'), {
+  type: 'bar',
+  data: {
+    labels: ['Sector Expertise','Responsiveness','Fee Transparency','Digital Experience','ESG Credentials','Diversity','Innovation / Tech'],
+    datasets: [
+      {label:'Importance to Next-Gen', data:[91,87,82,76,69,64,61], backgroundColor:COLORS.teal},
+      {label:'HFW Perceived Delivery', data:[83,71,54,38,42,55,35], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: PANEL REVIEW ═══
+new Chart(document.getElementById('c5_factors'), {
+  type: 'bar',
+  data: {
+    labels: ["Sector Expertise","Partner Quality","Responsiveness","Fee Structure","Global Coverage","Track Record","Innovation/Tech","Brand Reputation"],
+    datasets: [{
+      label:'Importance Index',
+      data: [92,88,84,79,74,71,63,57],
+      backgroundColor: [COLORS.blue, COLORS.blue, COLORS.teal, COLORS.teal, COLORS.gold, COLORS.gold, COLORS.text2, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:100},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('c5_scatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'Fee transparency', data:[{x:82,y:61}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Digital client experience', data:[{x:76,y:58}], backgroundColor:COLORS.gold, pointRadius:13},
+      {label:'Proactive market updates', data:[{x:74,y:44}], backgroundColor:COLORS.teal, pointRadius:12},
+      {label:'Alternative fee arrangements', data:[{x:79,y:52}], backgroundColor:COLORS.violet, pointRadius:12},
+      {label:'Cross-border coordination', data:[{x:71,y:48}], backgroundColor:COLORS.blue, pointRadius:11},
+      {label:'Matter tracking / reporting', data:[{x:68,y:55}], backgroundColor:COLORS.coral, pointRadius:11},
+      {label:'ESG & diversity credentials', data:[{x:64,y:35}], backgroundColor:'#8B9DAF', pointRadius:10},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to Panel Decision →',font:{weight:'600'}},min:55,max:95},
+      y:{title:{display:true,text:'Current Dissatisfaction With Firms →',font:{weight:'600'}},min:25,max:70}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Dissatisfaction ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
